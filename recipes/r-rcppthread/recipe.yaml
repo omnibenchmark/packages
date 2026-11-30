@@ -1,0 +1,40 @@
+context:
+  version: "2.4.0"
+  # conda-forge has no osx-arm64 build past 2.0.2 (R 4.1), and r-seurat 6 links
+  # against it. linux/win use conda-forge's build, so this recipe is osx-only
+  # to avoid shadowing it. Drop once the feedstock ships osx-arm64 for R 4.5.
+
+package:
+  name: r-rcppthread
+  version: ${{ version }}
+
+source:
+  url:
+    - https://cran.r-project.org/src/contrib/RcppThread_${{ version }}.tar.gz
+    - https://cran.r-project.org/src/contrib/Archive/RcppThread/RcppThread_${{ version }}.tar.gz
+  sha256: 29e8955a0e1cad0775bcb6f29bde76f34cc2e1fa9c5f5d5d8d4962b91c3feaeb
+
+build:
+  number: 0
+  skip:
+    - not osx
+  script: R CMD INSTALL --build . ${R_ARGS}
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ compiler('cxx') }}
+    - make
+  host:
+    - r-base 4.5.*
+  run:
+    - r-base 4.5.*
+
+tests:
+  - script:
+      - Rscript -e 'library(RcppThread); stopifnot(packageVersion("RcppThread") == "${{ version }}")'
+
+about:
+  homepage: https://github.com/tnagler/RcppThread
+  summary: R-friendly threading in C++
+  license: MIT

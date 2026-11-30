@@ -119,6 +119,8 @@ jobs:
             "r-hdrcde"
             "r-manifoldsr"
             "r-bixverse"
+            "r-rcppthread"
+            "r-seurat"
           )
 
           RECIPES_JSON='${{ needs.detect-changes.outputs.recipes }}'
