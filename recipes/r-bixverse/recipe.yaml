@@ -1,9 +1,9 @@
 context:
   name: bixverse
-  version: "0.6.3"
-  # GitHub-only (not on CRAN/conda-forge). Pinned to the v0.6.3 tag commit; a
+  version: "0.10.0"
+  # GitHub-only (not on CRAN/conda-forge). Pinned to the v0.10.0 tag commit; a
   # commit-sha archive is content-stable, unlike a branch tarball.
-  git_rev: 462b9ead0d3067a96aa10df5aef50a10764f4dec
+  git_rev: 2121d8f33b5f7e36584d428523229b2d737a9df0
 
 package:
   name: r-bixverse
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://github.com/GregorLueg/bixverse/archive/${{ git_rev }}.tar.gz
-  sha256: e367fb9987bf211b25fd99476f5b34399ff55cb432f34e624012f75cfac67457
+  sha256: 23c743d3116ee46ff1a7e2e5c00788cdd2d1a978a0750669d3c24c6bc408d5ef
 
 build:
   number: 0
@@ -56,7 +56,7 @@ requirements:
     - r-jsonlite
     - r-lifecycle
     - r-magrittr
-    - r-manifoldsr >=0.3.5
+    - r-manifoldsr >=0.7.0
     - r-matrixstats
     - r-matrix
     - r-mirai
@@ -65,7 +65,6 @@ requirements:
     - r-r.utils
     - r-r6
     - r-rextendr
-    - bioconductor-rhdf5
     - r-rlang
     - r-s7
     - r-stringr
@@ -85,7 +84,7 @@ requirements:
     - r-jsonlite
     - r-lifecycle
     - r-magrittr
-    - r-manifoldsr >=0.3.5
+    - r-manifoldsr >=0.7.0
     - r-matrixstats
     - r-matrix
     - r-mirai
@@ -94,7 +93,6 @@ requirements:
     - r-r.utils
     - r-r6
     - r-rextendr
-    - bioconductor-rhdf5
     - r-rlang
     - r-s7
     - r-stringr
