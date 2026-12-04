@@ -202,21 +202,31 @@ jobs:
         run: |
           mkdir -p output
           success_count=0
-          failure_count=0
-          
-          for recipe in ${{ steps.changed-recipes.outputs.recipes }}; do
-            echo "::group::Building $recipe"
-            if rattler-build build --recipe recipes/$recipe/recipe.yaml --output-dir output \
-                 --channel conda-forge --channel bioconda; then
-              echo "✅ $recipe: Build successful"
-              success_count=$((success_count + 1))
-            else
-              echo "❌ $recipe: Build failed"
-              failure_count=$((failure_count + 1))
-            fi
-            echo "::endgroup::"
+          pending="${{ steps.changed-recipes.outputs.recipes }}"
+
+          # ponytail: no explicit order; retry failures while a pass makes
+          # progress, so a recipe built later in the same PR (via ./output)
+          # unblocks the ones that depend on it. O(n^2) builds worst case.
+          while [ -n "$pending" ]; do
+            failed=""
+            for recipe in $pending; do
+              echo "::group::Building $recipe"
+              if rattler-build build --recipe recipes/$recipe/recipe.yaml --output-dir output \
+                   --channel "$(pwd)/output" --channel https://prefix.dev/almost-conductor \
+                   --channel conda-forge --channel bioconda; then
+                echo "✅ $recipe: Build successful"
+                success_count=$((success_count + 1))
+              else
+                echo "❌ $recipe: Build failed"
+                failed="$failed $recipe"
+              fi
+              echo "::endgroup::"
+            done
+            [ "$(echo $failed)" = "$(echo $pending)" ] && break
+            pending="$failed"
           done
-          
+          failure_count=$(echo $failed | wc -w)
+
           echo ""
           echo "📊 Build Summary:"
           echo "  ✅ Successful: $success_count"
